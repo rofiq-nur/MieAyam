@@ -1,0 +1,44 @@
+
+/* 1. Memasang Ketinggian Maksimal yang Kaku untuk Layar Kasir Laptop */
+.pos-layout-container {
+    height: calc(100vh - 120px); /* Memotong ruang header atas */
+    overflow: hidden;
+}
+
+/* 2. Mengatur Area Daftar Menu Mie Ayam (Sisi Kiri) agar Bisa Di-scroll Sendiri */
+.menu-scroll-area {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* 3. Mengatur Area Keranjang Billing (Sisi Kanan) agar Tetap Statis */
+.cart-sticky-box {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 4. Mengatur List Item di Dalam Keranjang agar Bisa Di-scroll Jika Sangat Banyak */
+.cart-items-scroll {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: calc(100vh - 430px); /* Menjaga ruang untuk input uang & tombol bayar */
+}
+
+/* 5. Desain Efek Kedipan Halus (Pulse) Saat Menu Baru Masuk Keranjang */
+@keyframes flashHighlight {
+    0% { background-color: rgba(245, 158, 11, 0.2); }
+    100% { background-color: #f8fafc; }
+}
+
+.item-added-pulse {
+    animation: flashHighlight 0.4s ease-out-in forwards;
+}
+
+/* 6. Modifikasi Desain QRIS Pop-Up Modal (Jika Diperlukan Dinamis) */
+.qris-overlay-blur {
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+}

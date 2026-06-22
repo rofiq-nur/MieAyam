@@ -1,0 +1,77 @@
+
+/* 1. Pengaturan Dasar Variabel & Root Efek */
+:root {
+    --color-primary: #f59e0b;      /* Warna Amber 500 */
+    --color-primary-hover: #d97706;/* Warna Amber 600 */
+    --color-dark-bg: #0f172a;      /* Warna Slate 900 */
+}
+
+/* 2. Kustomisasi Animasi Transisi Halus untuk Card / Kartu Menu */
+.menu-card-transition {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-card-transition:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.15);
+}
+
+/* 3. Gaya Interaktif untuk Kolom Form Input (Fokus Efek) */
+.form-input-custom {
+    transition: all 0.2s ease-in-out;
+}
+
+.form-input-custom:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    background-color: #ffffff;
+}
+
+/* 4. Efek Animasi Kustom untuk Memunculkan Modal / Pop-Up Ringan */
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-scale-up {
+    animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 5. Kustomisasi Desain Grafis Batang (Dashboard Progress Bar) */
+.dashboard-bar-fill {
+    transition: width 1.2s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+/* 6. Aturan Mode Cetak (Print Struk Nota Thermal Kasir) */
+/* Aturan ini otomatis aktif ketika fungsi window.print() dipanggil lewat JS */
+@media print {
+    /* Sembunyikan semua elemen navigasi website yang tidak perlu dicetak */
+    aside, 
+    header, 
+    button, 
+    #btn-pay-cash, 
+    #btn-pay-qris,
+    #cash-payment-section {
+        display: none !important;
+    }
+
+    /* Ubah ukuran halaman menjadi ukuran kertas kasir thermal standar (58mm) */
+    body, html, #cart-items-container {
+        width: 58mm;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10px !important;
+    }
+
+    .border-dashed {
+        border-bottom: 1px dashed #000000 !important;
+    }
+}
